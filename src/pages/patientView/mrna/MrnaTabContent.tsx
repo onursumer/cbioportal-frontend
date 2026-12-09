@@ -2338,6 +2338,7 @@ export default class MrnaTabContent extends React.Component<
         return (
             <div
                 className="mrnaTabContent"
+                data-test="MrnaTabContent"
                 style={{
                     padding: 20,
                     // No outer maxWidth: the chart has a fixed width and the

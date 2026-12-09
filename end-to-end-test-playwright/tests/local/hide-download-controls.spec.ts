@@ -544,6 +544,8 @@ test.describe('hide download controls feature', () => {
             'Pathways',
             'Clinical Data',
             'Tissue Image',
+            'mRNA Beta!',
+            'Plots Beta!',
             'Pathology Slide',
             'Patient Notes',
             'Fusion Viewer Beta!',
@@ -602,6 +604,28 @@ test.describe('hide download controls feature', () => {
             test('global check for icon and occurrence of "Download" as a word', async () => {
                 await page.locator('.tabAnchor_tissueImage').click();
                 await page.locator('iframe').waitFor({ state: 'attached' });
+                await globalCheck(page);
+            });
+        });
+        test.describe('mrna tab', () => {
+            test('global check for icon and occurrence of "Download" as a word', async () => {
+                await page.locator('.tabAnchor_mrna').click();
+                const mrnaTab = page.locator(inTabInView('MrnaTabContent'));
+                await expect(mrnaTab).toBeVisible({ timeout: 30000 });
+                await expect(
+                    mrnaTab.locator('[data-test="LoadingIndicator"]')
+                ).toHaveCount(0, { timeout: 30000 });
+                await globalCheck(page);
+            });
+        });
+        test.describe('plots tab', () => {
+            test('global check for icon and occurrence of "Download" as a word', async () => {
+                await page.locator('.tabAnchor_plots').click();
+                const plotsTab = page.locator(inTabInView('PlotsTabEntireDiv'));
+                await expect(plotsTab).toBeVisible({ timeout: 30000 });
+                await expect(
+                    plotsTab.locator('[data-test="LoadingIndicator"]')
+                ).toHaveCount(0, { timeout: 30000 });
                 await globalCheck(page);
             });
         });
