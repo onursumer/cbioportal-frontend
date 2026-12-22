@@ -558,24 +558,28 @@ export function tabs(
             </MSKTab>
         );
 
-    // The mRNA and Plots tabs normally appear only once the study is confirmed
-    // to have an mRNA expression profile, so studies without one don't get
-    // empty tabs.
+    // The mRNA tab appears only once the study is confirmed to have an mRNA
+    // expression profile, so studies without one don't get an empty tab.
     //
-    // Exception: when one of these tabs is the active (deep-linked) tab, show it
-    // immediately — before the profile resolves — so the deep link doesn't
-    // briefly fall back to (and flash) the Summary tab while the async profile
-    // lookup is pending. The tab's own content renders a loader until the
-    // profile/data loads, then either the plot or a "no mRNA data" message.
-    const activeTabIsExpressionTab =
-        urlWrapper.activeTabId === PatientViewPageTabs.MRNA ||
-        urlWrapper.activeTabId === PatientViewPageTabs.Plots;
+    // Exception: when it is the active (deep-linked) tab, show it immediately
+    // — before the profile resolves — so the deep link doesn't briefly fall
+    // back to (and flash) the Summary tab while the async profile lookup is
+    // pending. The tab's own content renders a loader until the profile/data
+    // loads, then either the plot or a "no mRNA data" message.
     const mrnaProfilePromise =
         pageComponent.patientViewPageStore.plotsStore
             .mrnaExpressionMolecularProfile;
-    const showExpressionTabs =
-        activeTabIsExpressionTab ||
+    const showMrnaTab =
+        urlWrapper.activeTabId === PatientViewPageTabs.MRNA ||
         (mrnaProfilePromise.isComplete && !!mrnaProfilePromise.result);
+
+    // The Plots tab is limited to the MSKCC portal, or the "patientPlotsTab"
+    // feature flag (?featureFlags=patientPlotsTab).
+    const showPlotsTab =
+        getServerConfig().app_name === 'mskcc-portal' ||
+        pageComponent.props.appStore.featureFlagStore.has(
+            FeatureFlagEnum.PATIENT_PLOTS_TAB
+        );
 
     tabs.push(
         <MSKTab
@@ -814,9 +818,7 @@ export function tabs(
             </MSKTab>
         );
 
-    // The mRNA and Plots tabs share the same gating (see showExpressionTabs
-    // above) and are kept adjacent in the tab bar.
-    if (showExpressionTabs) {
+    showMrnaTab &&
         tabs.push(
             <MSKTab
                 key={9}
@@ -833,6 +835,7 @@ export function tabs(
                 />
             </MSKTab>
         );
+    showPlotsTab &&
         tabs.push(
             <MSKTab
                 key={10}
@@ -862,7 +865,6 @@ export function tabs(
                 )}
             </MSKTab>
         );
-    }
 
     // Shown only when some sample has immune signature data. A deep-linked
     // tab stays visible while the data loads so the page doesn't fall back to

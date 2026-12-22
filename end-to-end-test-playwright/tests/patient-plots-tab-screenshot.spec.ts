@@ -14,17 +14,23 @@ import { expectElementScreenshot, waitForNetworkQuiet } from './helpers/common';
 const PLOT_DIV = 'div[data-test="PlotsTabPlotDiv"]';
 const ENTIRE_DIV = 'div[data-test="PlotsTabEntireDiv"]';
 
+// The patient view Plots tab only shows with this feature flag on the public
+// portal.
+const PLOTS_TAB_FLAG = '&featureFlags=patientPlotsTab';
+
 // TP53 (7157) vs BRCA1 (672) RNA-seq Z-scores scatter plot
 const SCATTER_PLOT_URL =
     '/patient/plots?studyId=brca_tcga&caseId=TCGA-A2-A0T2' +
     '&plots_horz_selection=%7B"selectedGeneOption"%3A7157%2C"dataType"%3A"MRNA_EXPRESSION"%2C"selectedDataSourceOption"%3A"rna_seq_v2_mrna_median_Zscores"%7D' +
-    '&plots_vert_selection=%7B"selectedGeneOption"%3A672%2C"dataType"%3A"MRNA_EXPRESSION"%2C"selectedDataSourceOption"%3A"rna_seq_v2_mrna_median_Zscores"%7D';
+    '&plots_vert_selection=%7B"selectedGeneOption"%3A672%2C"dataType"%3A"MRNA_EXPRESSION"%2C"selectedDataSourceOption"%3A"rna_seq_v2_mrna_median_Zscores"%7D' +
+    PLOTS_TAB_FLAG;
 
 // BRCA1 expression boxed by Cancer Type Detailed
 const BOX_PLOT_URL =
     '/patient/plots?studyId=brca_tcga&caseId=TCGA-A2-A0T2' +
     '&plots_horz_selection=%7B"dataType"%3A"clinical_attribute"%2C"selectedDataSourceOption"%3A"CANCER_TYPE_DETAILED"%7D' +
-    '&plots_vert_selection=%7B"selectedGeneOption"%3A672%2C"dataType"%3A"MRNA_EXPRESSION"%2C"selectedDataSourceOption"%3A"rna_seq_v2_mrna_median_Zscores"%7D';
+    '&plots_vert_selection=%7B"selectedGeneOption"%3A672%2C"dataType"%3A"MRNA_EXPRESSION"%2C"selectedDataSourceOption"%3A"rna_seq_v2_mrna_median_Zscores"%7D' +
+    PLOTS_TAB_FLAG;
 
 // Cancer Type (X) vs Mutation Count (Y) — a box plot whose reference
 // distribution changes visibly across the three cohort options:
@@ -34,7 +40,8 @@ const BOX_PLOT_URL =
 const COHORT_BASE_URL =
     '/patient/plots?studyId=brca_tcga&caseId=TCGA-A2-A0T2' +
     '&plots_horz_selection=%7B"dataType"%3A"clinical_attribute"%2C"selectedDataSourceOption"%3A"CANCER_TYPE"%7D' +
-    '&plots_vert_selection=%7B"dataType"%3A"clinical_attribute"%2C"selectedDataSourceOption"%3A"MUTATION_COUNT"%7D';
+    '&plots_vert_selection=%7B"dataType"%3A"clinical_attribute"%2C"selectedDataSourceOption"%3A"MUTATION_COUNT"%7D' +
+    PLOTS_TAB_FLAG;
 
 async function waitForPlotsTabReady(page: Page) {
     await expect(page.locator(PLOT_DIV)).toBeVisible({ timeout: 30000 });

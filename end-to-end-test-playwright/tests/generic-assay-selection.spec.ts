@@ -243,7 +243,9 @@ test.describe('generic assay selection', () => {
         },
         {
             name: 'patient view plots tab',
-            url: `/patient/plots?studyId=${STUDY_ID}&caseId=DMS53_LUNG`,
+            url:
+                `/patient/plots?studyId=${STUDY_ID}&caseId=DMS53_LUNG` +
+                '&featureFlags=patientPlotsTab',
         },
     ];
     // the first axis block is the horizontal axis
